@@ -1,0 +1,1388 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: rgb(33, 31, 31);
+}
+body.no-scroll{
+    overflow: hidden;
+}
+.container{
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.site-section{
+    padding: 80px 0;
+}
+.section-heading{
+    width: 100%;
+    padding: 0 15px;
+}
+.section-heading.section-heading-left{
+    justify-content: flex-start;
+    text-align: left;
+    padding-left: 0;
+    padding-right: 0;
+}
+.lead{
+    font-size: 20px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: "Hind Siliguri", sans-serif;
+    margin: 0 0 16px;
+}
+.muted{
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: "Hind Siliguri", sans-serif;
+    margin: 0 0 24px;
+}
+.btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 26px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    font-family: "Hind Siliguri", sans-serif;
+    border: 0;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.btn-primary{
+    background-color: #BAC964;
+    color: #FFFFFF;
+}
+.btn-secondary{
+    background-color: #6C757D;
+    color: #FFFFFF;
+}
+main{
+    overflow-x: hidden;
+}
+
+/* Custom section tags used in HTML */
+section1, section2, section3, section4, section5, section6{
+    display: block;
+    width: 100%;
+}
+img{
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== Rezume-like Featured Portfolio ===== */
+.site-section.section-portfolio{
+    padding: 80px 0 80px;
+}
+.section-heading{
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    color: #FFFFFF;
+    font-family: "Roboto";
+}
+.section-heading h2{
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1.2;
+}
+.section-heading strong{
+    font-weight: 700;
+}
+.portfolio-filters{
+    margin-top: 25px;
+    margin-bottom: 45px;
+    display: flex;
+    justify-content: center;
+}
+.portfolio-filters ul{
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    padding: 0;
+    margin: 0;
+    font-family: "Roboto";
+}
+.portfolio-filters a{
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 16px;
+    font-weight: 300;
+    transition: color 0.25s ease;
+}
+.portfolio-filters a:hover,
+.portfolio-filters a.active{
+    color: #BAC964;
+}
+.portfolio-grid{
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+.portfolio-item{
+    width: 100%;
+}
+.portfolio-link{
+    display: block;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.portfolio-link img{
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    transform: scale(1);
+    transition: transform 0.35s ease;
+}
+.portfolio-overlay{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.portfolio-overlay h3{
+    color: #FFFFFF;
+    font-family: "Hind Siliguri", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0 0 8px;
+}
+.portfolio-overlay span{
+    color: #CCCCCC;
+    font-family: "Hind Siliguri", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.portfolio-link:hover img{
+    transform: scale(1.05);
+}
+.portfolio-link:hover .portfolio-overlay{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 991px){
+    .portfolio-grid{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .portfolio-filters ul{
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 575px){
+    .portfolio-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Hero / Navigation ===== */
+.imgul{
+    background-image: url(./Photos/image_1.jpg.webp);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 110px 15px 60px;
+    text-align: center;
+}
+
+/* ===== About ===== */
+.section-about{
+    padding-top: 80px;
+}
+.about-grid{
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.about-image{
+    flex: 1 1 420px;
+}
+.about-image img{
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+}
+.about-content{
+    flex: 1 1 420px;
+}
+.about-actions{
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+/* ===== Testimonials ===== */
+.section-testimonial{
+    padding-top: 60px;
+}
+.testimonial-grid{
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+.testimonial-item{
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+}
+.testimonial-avatar{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 auto;
+}
+.testimonial-bubble{
+    background: #333333;
+    border-radius: 10px;
+    padding: 30px;
+    position: relative;
+}
+.testimonial-bubble::before{
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 26px;
+    width: 14px;
+    height: 14px;
+    background: #333333;
+    transform: rotate(45deg);
+}
+.testimonial-bubble blockquote{
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: "Hind Siliguri", sans-serif;
+}
+.testimonial-meta{
+    margin: 0;
+    font-size: 14px;
+    color: #666666;
+    font-style: italic;
+    font-family: "Hind Siliguri", sans-serif;
+}
+.testimonial-link{
+    color: #BAC964;
+    text-decoration: none;
+}
+
+/* ===== Services ===== */
+.section-services{
+    padding-top: 60px;
+}
+.services-grid{
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+.service-card{
+    background: #333333;
+    padding: 30px;
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: "Hind Siliguri", sans-serif;
+}
+.service-icon{
+    width: 100px;
+    height: 100px;
+    background-color: #BAC964;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+}
+.service-card h3{
+    margin: 0 0 16px;
+    text-align: center;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 400;
+}
+.service-card p{
+    margin: 0 0 18px;
+    text-align: center;
+    line-height: 1.8;
+}
+.service-link{
+    display: inline-flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #BAC964;
+    text-decoration: none;
+    font-size: 14px;
+    transition: transform 0.35s ease;
+}
+.service-link .service-link-text,
+.service-link i{
+    display: inline-block;
+    transition: transform 0.35s ease;
+}
+.service-link:hover .service-link-text{
+    transform: translateX(-7px);
+}
+.service-link:hover i{
+    transform: translateX(7px);
+}
+
+/* ===== Contact / Footer ===== */
+.section-contact{
+    padding-bottom: 60px;
+}
+.contact-grid{
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+.contact-form h3,
+.contact-details h3{
+    margin: 0 0 30px;
+    color: #FFFFFF;
+    font-family: "Hind Siliguri", sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+}
+.form-field{
+    margin-bottom: 14px;
+}
+.contact-form input,
+.contact-form textarea{
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: #333333;
+    color: rgba(255, 255, 255, 0.85);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: "Hind Siliguri", sans-serif;
+    font-size: 16px;
+}
+.contact-form textarea{
+    resize: vertical;
+    min-height: 180px;
+}
+.contact-form .btn{
+    margin-top: 18px;
+}
+.contact-details ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.contact-details li{
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: "Hind Siliguri", sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+}
+.contact-details li span{
+    display: block;
+    color: #2C3E50;
+    font-size: 14px;
+    margin-bottom: 6px;
+    letter-spacing: 0.08em;
+}
+.footer-bottom{
+    margin-top: 80px;
+    text-align: center;
+}
+.social{
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.social-link{
+    width: 60px;
+    height: 60px;
+    background: #333333;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 22px;
+}
+.imgul:before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: black;
+    opacity: 0.5;
+    z-index: -1;
+}
+.firstul1{
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9990;
+}
+.menu-toggle{
+    display: none;
+    z-index: 10000;
+}
+.menu-backdrop{
+    display: none;
+    z-index: 9995;
+}
+.firstul{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    font-family: "Roboto";
+    padding: 0 15px;
+}
+.first{
+    width: min(900px, 100%);
+    height: auto;
+    font-size: 16px;
+    font-weight: 300px;
+    padding-top: 28px;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    flex-wrap: wrap;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.ho1, .ho2, .ho3, .ho4, .ho5{
+    color: #FFFFFF;
+    text-decoration: none;
+}
+.ho1:hover{
+    color: #BAC964;  
+}
+.ho2:hover{
+    color: #BAC964;
+}
+.ho3:hover{
+    color: #BAC964;
+}
+.ho4:hover{
+    color: #BAC964;
+}
+.ho5:hover{
+    color: #BAC964;
+}
+.iam{
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    font-weight: 300;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 0;
+    font-size: 26px;
+    font-family: "Hind Siliguri", sans-serif;
+    padding-bottom: 10px;
+}  
+.hello{
+    display: block;
+    color: #FFFFFF;
+    font-family: "Hind Siliguri", sans-serif;
+}  
+.iam1{
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    font-weight: 500;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+    padding-top: 10px;
+    padding-bottom: 20px;
+    font-family: "Roboto"  
+} 
+.hello1{
+    display: block;
+    color: #FFFFFF;
+} 
+.iam2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF66; 
+    padding-top: 20px;
+    font-family: "Liberation Mono", "Courier New", monospace;
+    font-weight: 200;
+    font-size: 19px;
+}
+.my{
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    color: #FFFFFF;
+    padding-top: 80px;
+    font-family: "Hind Siliguri", sans-serif;
+    padding-bottom: 100px;
+}
+.resume{
+    padding-left: 10px;
+}
+.container3{
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 30px 15px 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.one{
+    padding: 0px 15px;
+    flex: 1 1 480px;
+}
+.two{
+    padding: 0px 15px;
+    flex: 1 1 480px;
+}
+.edu{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF;
+    margin: 0px 0px 48px;
+}
+.text1, .text2, .text3, .text4{
+    width: 100%;
+    height: auto;
+    background-color: #333333;
+    color: #FFFFFF;
+    border: solid #333131;
+    margin-bottom: 24px;
+    border-radius: 10px;
+    padding: 30px;
+}
+.march{
+    font-size: 15px;
+    margin: 0px 0px 10px;
+    padding-bottom: 15px;
+    color: #FFFFFF;
+    font-family: "Hind Siliguri", sans-serif;
+}
+.masteral{
+    font-family: "Hind Siliguri", sans-serif;
+    font-size: 20px;
+    color: #BAC964;
+    margin: 0px 0px 8px;
+    padding-top: 10px;
+}
+.even{
+    color: #FFFFFF66;
+    font-size: 16px;
+    font-family: "Hind Siliguri", sans-serif;
+    margin: 0px 0px 16px;
+}
+.newyork{
+    font-size: 16px;
+    font-family: "Hind Siliguri", sans-serif;
+    color: #FFFFFF4D;
+}
+.download{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 80px 15px 0;
+}
+.photosmall{
+    padding-top: 0;
+    width: min(540px, 100%);
+    display: flex;
+    justify-content: center;
+}
+.photonew{
+    width: 100%;
+    height: auto;
+    padding: 0;
+    display: block;
+}
+.aboutme{
+    color: #FFFFFF;
+    font-size: 30px;
+    margin: 0px 0px 8px;
+    padding: 20px 0px 0px;
+    font-family: "Hind Siliguri", sans-serif;
+}
+.meabour{
+    padding-left: 10px;
+}
+.ocean{
+    width: min(520px, 100%);
+    height: auto;
+    padding: 0;
+}
+.separate{
+    color: #FFFFFF66;
+    font-size: 20px;
+    font-family: "Hind Siliguri", sans-serif;
+    width: 100%;
+    height: auto;
+    margin: 0px 0px 16px;
+}
+.parts{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF66;
+    font-size: 16px;
+    font-family: "Hind Siliguri", sans-serif;
+    margin: 0px 0px 48px;
+}
+.hire{
+    width: 130.6px;
+    height: 37px;
+    background-color: #BAC964;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-family: "Hind Siliguri", sans-serif;
+    padding: 8px 24px;
+    border-radius: 40px;
+    margin-right: 10px;
+    margin-top: 40px;
+    text-decoration: none;
+    transition: transform 1s;
+}
+.cv{
+    width: 171px;
+    height: 36px;
+    color: #FFFFFF;
+    background-color: #6C757D;
+    font-size: 14px;
+    font-family: "Hind Siliguri", sans-serif;
+    padding: 8px 24px;
+    border-radius: 40px;
+    margin-top: 40px;
+    text-decoration: none;
+}
+.paragraf{
+    margin: 40px 0px 16px; 
+}
+.client{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF;
+    font-family: "Hind Siliguri", sans-serif;
+    font-size: 30px;
+    margin: 0px 0px 8px;
+    display: flex;
+    justify-content: center;
+    margin-top: 80px;
+    margin-bottom: 80px;
+}
+.testimonial{
+    width: 100%;
+    color: #FFFFFF66;  
+}
+.firstbox{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0 15px;
+}
+.secondbox{
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0 15px;
+}
+
+/* ===== Mobile/Tablet off-canvas menu ===== */
+@media (max-width: 991px){
+    .firstul1{
+        background: #f3f3f3;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .firstul{
+        justify-content: flex-start;
+        min-height: 64px;
+        align-items: center;
+    }
+    .menu-toggle{
+        display: inline-flex;
+        position: fixed;
+        top: 10px;
+        left: 12px;
+        z-index: 10000;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        border: 1px solid rgba(0, 0, 0, 0.25);
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+    }
+    .menu-toggle-bar{
+        width: 22px;
+        height: 2px;
+        background: #2b2b2b;
+        border-radius: 2px;
+        display: block;
+    }
+    .menu-backdrop{
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: transparent;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 9994;
+    }
+    .first{
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9996;
+        width: 100%;
+        max-width: 100%;
+        height: min(520px, 72vh);
+        padding: 80px 28px 28px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 18px;
+        background: #f3f3f3;
+        transform: translateY(-110%);
+        transition: transform 0.25s ease;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    .first li{
+        width: 100%;
+    }
+    .first a{
+        display: block;
+        width: 100%;
+        padding: 10px 6px;
+        color: #2b2b2b;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .firstul1.nav-open .first{
+        transform: translateY(0);
+    }
+    .firstul1.nav-open .menu-backdrop{
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+.testimonial1{
+    width: min(450px, 100%);
+    height: auto;
+    margin: 0;
+    padding: 30px;
+    background-color: #333333;
+    border-radius: 10px; 
+    position: relative; 
+    z-index: -1; 
+}
+.away{
+    width: 19.2px;
+    height: 19.2px;
+    background-color: #333333;
+}
+.away::before{
+    content: "";
+    width: 19.2px;
+    height: 19.2px;
+    background-color: #333333;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    position: absolute;
+    left: -19.2px;
+    z-index: -1;
+}
+.testimonial2{
+    width: min(450px, 100%);
+    height: auto;
+    margin: 0;
+    padding: 30px;
+    background-color: #333333;
+    border-radius: 10px; 
+    position: relative; 
+    z-index: -1;
+}
+.testimonial3{
+    width: min(450px, 100%);
+    height: auto;
+    margin: 0;
+    padding: 30px;
+    background-color: #333333;
+    border-radius: 10px; 
+    position: relative; 
+    z-index: -1;
+}
+.testimonial4{
+    width: min(450px, 100%);
+    height: auto;
+    margin: 0;
+    padding: 30px;
+    background-color: #333333;
+    border-radius: 10px; 
+    position: relative;
+    z-index: -1;  
+}
+.test{
+    padding-left: 10px;
+}
+.ethan{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+.ethanone{
+    width: 50px;
+    height: auto;
+    color: #FFFFFF66;
+}
+.craig{
+    width: 50px;
+    height: auto;
+    color: #FFFFFF66;
+    margin-left: 0;
+}
+.farfar{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF66;
+    font-size: 16px;
+    margin: 0px 0px 16px;
+    font-family: "Hind Siliguri", sans-serif;
+}
+.mccown{
+    width: 250.28px;
+    height: 18.13px;
+    font-size: 14px;
+    color: #666666;
+    font-family: "Hind Siliguri", sans-serif;
+    font-style: italic;
+    padding-right: 10px;
+}
+.mc{
+    width: 200.28px;
+    height: 18.13px;
+    font-size: 14px;
+    color: #666666;
+    font-family: "Hind Siliguri", sans-serif;
+    font-style: italic;
+    padding-right: 10px;
+}
+.xyz{
+    width: 46.83px;
+    height: 18.13px;
+    font-family: "Hind Siliguri", sans-serif;
+    color: #BAC964;
+    font-size: 14px;
+    font-style: italic;
+    text-decoration: none;
+    padding-left: 5px;
+}
+.sercice{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF;
+    font-size: 30px;
+    padding: 60px 15px 0px 15px;
+    font-family: "Hind Siliguri", sans-serif;
+    display: flex;
+    justify-content: center; 
+}
+.myservices{
+    width: 100%;
+    height: auto;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0px 15px;
+    display: flex;
+    justify-content: center;
+    margin-top: 100px;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+.serv{
+    padding-left: 15px;
+}
+.iconlust{
+    width: 100px;
+    height: 100px;
+    background-color: #BAC964;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+.iconplus{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.web{
+    width: min(350px, 100%);
+    height: auto;
+    color: #FFFFFF66;
+    background-color: #333333;
+    padding: 30px;
+    font-family: "Hind Siliguri", sans-serif;
+    margin-right: 0;
+}
+.web1{
+    width: min(350px, 100%);
+    height: auto;
+    color: #FFFFFF66;
+    background-color: #333333;
+    padding: 30px;
+    font-family: "Hind Siliguri", sans-serif;
+    margin-right: 0;
+}
+.web2{
+    width: min(350px, 100%);
+    height: auto;
+    color: #FFFFFF66;
+    background-color: #333333;
+    padding: 30px;
+    font-family: "Hind Siliguri", sans-serif;
+}
+.design{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF;
+    margin: 0px 0px 24px;
+    font-family: "Hind Siliguri", sans-serif;
+    text-align: center;
+    padding-top: 30px;
+}
+.vokalia{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF66;
+    margin: 0px 0px 16px;
+    font-family: "Hind Siliguri", sans-serif;
+    text-align: center;
+    padding-top: 20px;
+}
+.learn-more{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #BAC964; 
+    padding-left: 0;
+    padding-top: 25px;
+    transition: transform 0.5s;
+}
+.lor{
+    transition: transform 0.5s;
+}
+.learn-more i{
+    transition: transform 0.5s;
+}
+.learn-more:hover span{
+    transform: translateX(-7px);
+    transition: transform 0.5s;
+}
+.learn-more:hover i{
+    transform: translateX(7px);
+    transition: transform 0.5s;
+}
+.learn-more1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #BAC964; 
+    padding-left: 0;
+    transition: transform 0.5s;
+}
+.learn-more1 i{
+    transition: transform 0.5s;
+}
+.learn-more1:hover span{
+    transform: translateX(-7px);
+}
+.learn-more1:hover i{
+    transform: translateX(7px);
+}
+.blog{
+    width: 100%;
+    height: auto;
+    font-size: 30px;
+    font-family: "Hind Siliguri", sans-serif;
+    margin: 0px 0px 80px;
+    padding: 20px 0px 0px;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+}
+.medium{
+    width: 100%;
+    margin: 56px 0px 0px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 15px;
+    max-width: 1140px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.stone{
+    width: min(350px, 100%);
+    height: auto;
+    margin: 0;
+    background-color: #333333;
+}
+.stone2{
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-right: 0;
+}
+.stone{
+    transition: transform 0.3s ease;
+}
+.stone:hover{
+    transform: translateY(-10px);
+}
+.color{
+    width: 100%;
+    height: auto;
+    padding: 30px;
+    color: #FFFFFF66;
+    margin-left: 0;
+    margin-right: 0;
+}
+.aclas{
+    width: 100%;
+    height: auto;
+    margin: 0px 0px 10px;
+}
+.aclas1{
+    font-size: 19px;
+    font-family: "Hind Siliguri", sans-serif;
+    color: #FFFFFF;
+    width: max-content;
+    height: 56.67px;
+    text-decoration: none;
+}
+.eventhe{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF66;
+    font-family: "Hind Siliguri", sans-serif;
+    margin: 0px 0px 24px;
+}
+.avgust1{
+    width: 100%;
+    height: auto;
+}
+.avgust{
+    width: 86.35px;
+    height: 23.8px;
+    color: #FFFFFF66;
+    font-size: 14px;
+    margin-right: 10px;
+    text-decoration: none;
+}
+.avgust:hover{
+    color: rgb(186, 201, 100);
+    transition: 0.5s;
+}
+.intouch{
+    width: 100%;
+    height: auto;
+    font-size: 30px;
+    font-family: "Hind Siliguri", sans-serif;
+    color: #FFFFFF;
+    margin: 150px 0px 80px;
+    padding: 20px 0px 0px;
+    display: flex;
+    justify-content: center;
+}
+.in{
+    padding-left: 10px;
+}
+.maindiv{
+    width: min(665px, 100%);
+    height: auto;
+    padding: 0px 15px;
+}
+.getin{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF;
+    font-family: "Hind Siliguri", sans-serif;
+    font-size: 28px;
+    margin: 0px 0px 48px;
+}
+.yourname{
+    width: 100%;
+    height: 48px;
+    background-color: #333333;
+    padding: 12px 16px;
+    border-radius: 5px;
+    margin-bottom: 14px;
+    text-shadow: #333333;
+}
+.writeamessage{
+    width: 100%;
+    height: 288px;
+    background-color: #333333;
+    padding: 24px 16px;
+    color: #666666;
+    border-radius: 7px;
+    margin-top: 12px;
+}
+textarea{
+    resize: vertical;
+}
+.sendmessage{
+    width: 173.07px;
+    height: 52.13px;
+    background-color: #BAC964;
+    color: #FFFFFF;
+    padding: 16px 24px;
+    border-radius: 100px;
+    margin-top: 50px;
+}
+.mycontact{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF;
+    font-size: 28px;
+    font-family: "Hind Siliguri", sans-serif;
+    margin: 0px 0px 48px;
+}
+.detalis{
+    width: 100%;
+    height: auto;
+    color: #2C3E50;
+    font-size: 14px;
+    margin: 0px 0px 5px;
+    font-family: "Hind Siliguri", sans-serif;
+}
+.sitegmail{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF66;
+    font-size: 18px;
+    font-family: "Hind Siliguri", sans-serif;
+    margin: 0px 0px 20px;
+    list-style: none;
+}
+.address{
+    width: 100%;
+    height: auto;
+    color: #FFFFFF66;
+    font-size: 16px;
+    font-family: "Hind Siliguri", sans-serif;
+    margin: 0px 0px 20px;
+    list-style: none;
+}
+.mycontactdetails{
+    width: min(475px, 100%);
+    height: auto;
+    padding: 0px 15px 0px 48px;
+}
+.divmain1{
+    display: flex;
+    justify-content: center;
+    padding-bottom: 120px;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+.finish{
+    width: 100%;
+    height: auto;
+    padding: 0px 15px;
+    text-align: center;
+    margin-bottom: 100px;
+    margin-top: 30px;
+}
+.copyright{
+    width: 100%;
+    height: 27.2px;
+    color: #FFFFFF66;
+    font-size: 16px;
+    font-family: "Hind Siliguri", sans-serif;
+    padding: 0px 15px;
+}
+.colorib{
+    color: #BAC964;
+    text-decoration: none;
+}
+.facebook1{
+    display: inline-block;
+    width: 60px;
+    height: 60px;
+    background-color: #333333;
+    border-radius: 50%;
+    font-size: 22px;
+    margin: 0px 10px;
+    position: relative;
+}
+.facebook{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.finish1{
+    margin-top: 40px;
+}
+
+/* ===== Global responsive tweaks ===== */
+@media (max-width: 991px){
+    .imgul{
+        padding: 100px 15px 50px;
+    }
+    .iam{
+        font-size: 22px;
+    }
+    .iam1{
+        font-size: 32px;
+    }
+    .download{
+        gap: 35px;
+        padding-top: 60px;
+    }
+    .mycontactdetails{
+        padding-left: 15px;
+    }
+    .testimonial-grid{
+        grid-template-columns: 1fr;
+    }
+    .services-grid{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .contact-grid{
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 575px){
+    .imgul{
+        padding: 90px 15px 45px;
+    }
+    .iam{
+        font-size: 20px;
+    }
+    .iam1{
+        font-size: 26px;
+    }
+    .iam2{
+        font-size: 14px;
+    }
+    .writeamessage{
+        height: 180px;
+    }
+    .sendmessage{
+        width: auto;
+        min-width: 160px;
+    }
+    .my{
+        padding-top: 60px;
+        padding-bottom: 70px;
+    }
+    .intouch{
+        margin: 100px 0px 60px;
+    }
+    .services-grid{
+        grid-template-columns: 1fr;
+    }
+    .testimonial-item{
+        gap: 16px;
+    }
+    .testimonial-bubble{
+        padding: 22px;
+    }
+}
+
+
+/* __________________The End ______________________ */
